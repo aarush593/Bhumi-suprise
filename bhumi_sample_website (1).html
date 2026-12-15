@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8dce8">
+<title>A Little Surprise for Bhumi</title>
+<style>
+:root{--pink:#f6c9da;--rose:#b94d78;--cream:#fff8f1;--ink:#573b4a;--lav:#e9e0fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,serif;color:var(--ink);background:radial-gradient(circle at 15% 10%,#fff8f1 0 9%,transparent 30%),linear-gradient(145deg,#fbe4ed,#eee7fb 65%,#fff5ed);min-height:100vh;overflow-x:hidden}
+main{min-height:100svh;display:grid;place-items:center;padding:22px}
+.card{width:min(100%,430px);min-height:690px;border:1px solid #ffffffb8;border-radius:32px;background:#fff9f2c9;box-shadow:0 22px 70px #9b55752b;backdrop-filter:blur(12px);padding:28px 23px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden}
+.tag{font:600 11px/1.2 system-ui;letter-spacing:.2em;text-transform:uppercase;color:#a45b7c;margin-top:12px}
+h1{font-size:clamp(34px,10vw,48px);line-height:1.04;margin:17px 0 12px;font-weight:500}
+p{font-size:17px;line-height:1.6;margin:8px 0;color:#765567}
+.teddy{font-size:112px;margin:35px 0 12px;filter:drop-shadow(0 12px 10px #b75e7c25);animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(2deg)}}
+.spark{position:absolute;font-size:20px;opacity:.8;animation:twinkle 2.5s infinite alternate}
+.s1{top:75px;left:34px}.s2{top:140px;right:35px;animation-delay:.8s}.s3{bottom:130px;left:30px;animation-delay:1.2s}
+@keyframes twinkle{to{transform:scale(1.35) rotate(20deg);opacity:.35}}
+button{border:0;border-radius:999px;padding:15px 22px;background:#b94d78;color:white;font:600 14px system-ui;box-shadow:0 9px 22px #b94d7833;cursor:pointer;margin-top:18px;min-width:190px}
+button.secondary{background:#f3dce7;color:#85425f;box-shadow:none}
+button:active{transform:scale(.98)}
+.small{font:12px system-ui;color:#a27b8e;margin-top:auto;padding-top:25px}
+.hidden{display:none}
+.letter{background:#fffdf9;border:1px solid #f0dce5;border-radius:22px;padding:22px;margin-top:20px;text-align:left;box-shadow:0 10px 25px #a55c7710}
+.letter p{font-size:16px}
+.gift{font-size:75px;margin:30px 0 5px;cursor:pointer;transition:transform .25s}
+.gift:active{transform:scale(1.12) rotate(-5deg)}
+.dots{display:flex;gap:7px;margin-top:18px}
+.dot{width:7px;height:7px;border-radius:50%;background:#e4bfd0}.dot.on{background:#b94d78;width:19px;border-radius:8px}
+footer{font:11px system-ui;color:#a27b8e;margin-top:18px}
+@media(max-height:740px){.card{min-height:620px}.teddy{margin:20px 0 8px;font-size:94px}}
+</style>
+</head>
+<body>
+<main>
+<section class="card">
+  <span class="spark s1">✦</span><span class="spark s2">♡</span><span class="spark s3">✧</span>
+  <div class="tag" id="tag">a tiny world made for you</div>
+  <div id="scene">
+    <div class="teddy">🧸</div>
+    <h1>Hey, Madamm Jiii…</h1>
+    <p>I made a little something for you.<br>Take a tiny moment and open it. 💗</p>
+    <button onclick="next()">Open your surprise</button>
+  </div>
+  <div id="apology" class="hidden">
+    <div class="teddy" style="font-size:88px">🥺🧸</div>
+    <h1>Ek baat bolun, baccha?</h1>
+    <div class="letter">
+      <p>I’m sorry, Bhumi. Tumhari koi galti nahi thi. Main bina wajah chidh gaya aur apna frustration tum par nikaal diya.</p>
+      <p>Mera mood kharab hona meri responsibility thi — tumhe hurt karna nahi. I’ll try to handle it better next time. You deserved patience, not my irritation. ❤️</p>
+    </div>
+    <button onclick="gift()">A little surprise for you</button>
+  </div>
+  <div id="gift" class="hidden">
+    <div class="tag">a tiny gift room</div>
+    <div class="gift" onclick="reveal()">🎁</div>
+    <h1 id="giftTitle">Tap the gift, baccha</h1>
+    <p id="giftText">There’s a little note waiting inside.</p>
+    <button id="giftButton" onclick="reveal()">Open gift</button>
+    <button class="secondary" onclick="restart()">Start again</button>
+  </div>
+  <div class="dots"><span class="dot on" id="d1"></span><span class="dot" id="d2"></span><span class="dot" id="d3"></span></div>
+  <footer>made with care, just for Bhumi ♡</footer>
+</section>
+</main>
+<script>
+let opened=false;
+function show(id,tag,n){['scene','apology','gift'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));document.getElementById('tag').textContent=tag;[1,2,3].forEach(i=>document.getElementById('d'+i).classList.toggle('on',i===n));}
+function next(){show('apology','a little note from me',2)}
+function gift(){show('gift','a tiny gift room',3)}
+function reveal(){if(opened)return;opened=true;document.getElementById('giftTitle').textContent='A promise, not just a pretty line 💗';document.getElementById('giftText').textContent='I’ll pause, communicate, and not take my frustration out on you. You can take your time — I just wanted you to know I’m truly sorry.';document.getElementById('giftButton').textContent='Gift opened ✨';document.querySelector('.gift').textContent='💐'}
+function restart(){opened=false;document.querySelector('.gift').textContent='🎁';document.getElementById('giftTitle').textContent='Tap the gift, baccha';document.getElementById('giftText').textContent='There’s a little note waiting inside.';document.getElementById('giftButton').textContent='Open gift';show('scene','a tiny world made for you',1)}
+</script>
+</body></html>
